@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语泡 设置</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73; --line: #e3e3e8;
+    --accent: #34c759; --accent-ink: #1f8f3b; --warn: #e8590c; --err: #d70015; --field: #fff; --chip: #f0f0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --muted: #a1a1a6; --line: #3a3a3c;
+            --accent-ink: #5fd97c; --field: #1c1c1e; --chip: #3a3a3c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 120px; }
+  header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  h1 { font-size: 24px; margin: 0; }
+  header .ver { color: var(--muted); font-size: 13px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  label.row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px; margin: 10px 0; }
+  label.row > span:first-child { color: var(--muted); }
+  input[type=text], input[type=password], input:not([type]), select, textarea {
+    width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--field); color: var(--text); font: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; min-height: 54px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+           padding: 6px 14px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:disabled { opacity: .5; cursor: default; }
+  button.link { border: none; background: none; color: var(--accent-ink); padding: 0; }
+  button.danger { color: var(--err); }
+  a { color: var(--accent-ink); }
+  .inline { display: flex; gap: 8px; align-items: center; }
+  .inline > input, .inline > select { flex: 1; }
+
+  .profile { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .profile.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .profile-head { display: flex; align-items: center; gap: 10px; }
+  .profile-head .title { font-weight: 600; flex: 1; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+  .profile.active .badge { background: var(--accent); color: #fff; }
+  .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  .test { margin-top: 10px; font-size: 13px; padding: 10px 12px; border-radius: 8px; background: var(--chip); display: none; }
+  .test.ok { display: block; }
+  .test.bad { display: block; color: var(--err); }
+  .test .issue { color: var(--muted); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .presets[hidden] { display: none; }
+  .empty { text-align: center; padding: 18px 0 6px; color: var(--muted); }
+
+  .langs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .langs label { display: inline-flex; gap: 6px; align-items: center; }
+
+  .keys { display: grid; grid-template-columns: 1fr 170px auto; gap: 8px 12px; align-items: center; }
+  .keys .desc small { display: block; color: var(--muted); font-size: 12px; }
+  .key { text-align: center; cursor: pointer; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .key.rec { outline: 2px solid var(--warn); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--chip); border-radius: 99px; padding: 3px 6px 3px 12px; display: inline-flex; align-items: center; gap: 4px; }
+  .chip button { border: none; background: none; padding: 0 6px; color: var(--muted); }
+
+  footer { position: fixed; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--bg) 88%, transparent);
+           backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  footer .wrap { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+  #status { flex: 1; color: var(--muted); }
+  #status.err { color: var(--err); }
+  #status.ok { color: var(--accent-ink); }
+  .radio { display: flex; flex-direction: column; gap: 6px; }
+  .radio label { display: flex; gap: 8px; align-items: baseline; }
+  .radio small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>语泡 设置</h1><span class="ver" id="ver"></span></header>
+
+  <section>
+    <h2>模型</h2>
+    <p class="hint">语泡用大模型来纠错和翻译。选一个供应商、填上 API Key，点「测试连接」确认能用。</p>
+    <div id="profiles"></div>
+    <div id="add">
+      <button class="link" id="addBtn">＋ 添加供应商</button>
+      <div class="presets" id="presets" hidden></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>语言</h2>
+    <label class="row"><span>母语</span><select id="native"></select></label>
+    <label class="row"><span>目标语</span><select id="target"></select></label>
+    <div class="row" style="display:grid;grid-template-columns:110px 1fr;gap:12px;margin:10px 0">
+      <span style="color:var(--muted)">可切换</span>
+      <div><div class="langs" id="targets"></div><p class="note">按 <span class="kd" data-k="cycle_target"></span> 在勾选的语言之间切换。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>快捷键</h2>
+    <p class="hint">点一下右边的框，再按新的组合键。</p>
+    <div class="keys" id="keys"></div>
+  </section>
+
+  <section>
+    <h2>气泡与划词</h2>
+    <label class="row"><span>气泡不透明度</span>
+      <span class="inline"><input type="range" id="opacity" min="30" max="100" step="5"><span id="opacityVal" style="width:44px;text-align:right"></span></span></label>
+    <div class="row" id="selRow" style="display:grid;grid-template-columns:110px 1fr;gap:12px;margin:10px 0">
+      <span style="color:var(--muted)">划词翻译</span>
+      <div class="radio" id="selection">
+        <label><input type="radio" name="sel" value="off"> 关闭 <small>只在按 <span class="kd" data-k="translate"></span> 时翻译选中的文字</small></label>
+        <label><input type="radio" name="sel" value="button"> 选中后显示翻译按钮</label>
+        <label><input type="radio" name="sel" value="auto"> 选中外语直接翻译</label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>启用的 App</h2>
+    <p class="hint">只有在这些 App 里写的句子才会发给模型。在 App 里点一下输入框，按 <span class="kd" data-k="toggle_app"></span> 添加或去掉。</p>
+    <div class="chips" id="apps"></div>
+  </section>
+
+  <section>
+    <h2>其他</h2>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="autoUpdate"> 自动检查更新</label>
+    <p class="note">配置保存在 <code id="cfgPath"></code>，也可以直接编辑它（改完打开菜单就会自动载入）。</p>
+    <div class="inline" style="margin-top:10px;flex-wrap:wrap">
+      <button data-open="config">打开配置文件</button>
+      <button data-open="guide">配置说明</button>
+      <button data-open="log" id="openLog" hidden>打开日志</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span id="status"></span>
+  <button class="primary" id="save" disabled>保存</button>
+</div></footer>
+
+<script>
+const token = new URLSearchParams(location.search).get('t') || '';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = null;        // 服务器给的状态
+let dirty = false;
+
+async function call(path, body) {
+  const r = await fetch(path, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {'X-LB-Token': token, 'Content-Type': 'application/json'},
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({error: '设置页和语泡断开了：重新从菜单打开「设置…」'}));
+  if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+
+function setStatus(text, cls = '') { const s = $('#status'); s.textContent = text; s.className = cls; }
+function markDirty() { dirty = true; $('#save').disabled = false; setStatus('有改动还没保存'); }
+
+// ── 快捷键 ──────────────────────────────────────
+const KEYS = [
+  ['toggle_app', '在当前 App 启用 / 停用', ''],
+  ['cycle_target', '切换目标语', ''],
+  ['adopt', '采用整句', '只在有建议时占用'],
+  ['dismiss', '忽略这次建议', '只在有建议时占用'],
+  ['check', '立刻检查', '读不到输入框的 App 检查整段'],
+  ['compose', '语泡输入框', '在自己的框里写，回车填回去'],
+  ['translate', '翻译选中的文字', ''],
+];
+const mac = () => S && S.platform === 'darwin';
+function keyLabel(spec) {
+  if (!spec) return '未设置';
+  const parts = spec.toLowerCase().split('+');
+  const mods = {ctrl: ['⌃', 'Ctrl'], alt: ['⌥', 'Alt'], shift: ['⇧', 'Shift'], cmd: ['⌘', 'Win']};
+  const special = {tab: ['⇥', 'Tab'], esc: ['Esc', 'Esc'], escape: ['Esc', 'Esc'], return: ['↩', 'Enter'], enter: ['↩', 'Enter'],
+                   space: ['Space', 'Space'], delete: ['⌫', 'Backspace']};
+  const i = mac() ? 0 : 1, out = [];
+  for (const m of ['ctrl', 'alt', 'shift', 'cmd']) if (parts.includes(m)) out.push(mods[m][i]);
+  const k = parts.find(p => !mods[p]) || '';
+  out.push(special[k] ? special[k][i] : k.toUpperCase());
+  return out.join(mac() ? '' : '+');
+}
+const codeKey = {Tab: 'tab', Escape: 'esc', Enter: 'return', Space: 'space', Backspace: 'delete',
+                 Semicolon: ';', Comma: ',', Slash: '/', Period: '.', Backquote: '`'};
+function fromKeyCode(c) {
+  if (c >= 65 && c <= 90) return String.fromCharCode(c + 32);
+  if (c >= 48 && c <= 57) return String.fromCharCode(c);
+  if (c >= 112 && c <= 123) return 'f' + (c - 111);
+  return {9: 'tab', 27: 'esc', 13: 'return', 32: 'space', 8: 'delete', 186: ';', 188: ',', 190: '.', 191: '/', 192: '`'}[c] || null;
+}
+function specFromEvent(e) {
+  let k = codeKey[e.code];
+  if (!k && /^Key[A-Z]$/.test(e.code)) k = e.code.slice(3).toLowerCase();
+  if (!k && /^Digit\d$/.test(e.code)) k = e.code.slice(5);
+  if (!k && /^F([1-9]|1[0-2])$/.test(e.code)) k = e.code.toLowerCase();
+  if (!k) k = fromKeyCode(e.keyCode); // 没有扫描码的按键（远程桌面、模拟输入）只有虚拟键码
+  if (!k) return null;
+  const m = [];
+  if (e.ctrlKey) m.push('ctrl'); if (e.altKey) m.push('alt'); if (e.shiftKey) m.push('shift'); if (e.metaKey) m.push('cmd');
+  return [...m, k].join('+');
+}
+function renderKeys() {
+  const box = $('#keys'); box.innerHTML = '';
+  for (const [k, title, sub] of KEYS) {
+    const d = document.createElement('div'); d.className = 'desc';
+    d.innerHTML = esc(title) + (sub ? `<small>${esc(sub)}</small>` : '');
+    const inp = document.createElement('input'); inp.readOnly = true; inp.className = 'key';
+    inp.value = keyLabel(S.hotkeys[k]);
+    inp.onfocus = () => { inp.classList.add('rec'); inp.value = '按组合键…'; };
+    inp.onblur = () => { inp.classList.remove('rec'); inp.value = keyLabel(S.hotkeys[k]); };
+    inp.onkeydown = e => {
+      if (['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) return;
+      e.preventDefault();
+      const spec = specFromEvent(e);
+      if (!spec) { inp.value = '这个键不能用'; return; }
+      S.hotkeys[k] = spec; markDirty(); inp.blur(); renderKd();
+    };
+    const tools = document.createElement('span'); tools.className = 'inline';
+    const def = document.createElement('button'); def.className = 'link'; def.textContent = '默认';
+    def.onclick = () => { S.hotkeys[k] = S.hotkey_defaults[k]; markDirty(); renderKeys(); renderKd(); };
+    const clr = document.createElement('button'); clr.className = 'link'; clr.textContent = '不用';
+    clr.onclick = () => { S.hotkeys[k] = ''; markDirty(); renderKeys(); renderKd(); };
+    tools.append(def, clr);
+    box.append(d, inp, tools);
+  }
+}
+function renderKd() { document.querySelectorAll('.kd').forEach(el => el.textContent = keyLabel(S.hotkeys[el.dataset.k])); }
+
+// ── 供应商 ──────────────────────────────────────
+function renderProfiles() {
+  const box = $('#profiles'); box.innerHTML = '';
+  if (!S.profiles.length) {
+    box.innerHTML = '<p class="empty">还没有模型供应商：点下面「添加供应商」，选一个开始。</p>';
+    showPresets(true);
+  }
+  S.profiles.forEach((p, i) => box.append(profileCard(p, i)));
+}
+
+function profileCard(p, i) {
+  const el = document.createElement('div');
+  el.className = 'profile' + (S.active === p.name ? ' active' : '');
+  const preset = S.presets.find(x => x.id === p.preset);
+  el.innerHTML = `
+    <div class="profile-head">
+      <span class="title">${esc(p.name || '新供应商')}</span>
+      ${S.active === p.name ? '<span class="badge">正在用</span>' : '<button class="link use">设为正在用</button>'}
+      <button class="link danger del">删除</button>
+    </div>
+    ${preset && (preset.note || preset.key_url) ? `<p class="note">${esc(preset.note || '')}${preset.key_url ? ` <a href="${esc(preset.key_url)}" target="_blank" rel="noopener">去申请 Key ↗</a>` : ''}</p>` : ''}
+    <label class="row"><span>名字</span><input data-f="name" value="${esc(p.name)}" placeholder="比如：阿里云"></label>
+    <label class="row"><span>接口地址</span><input data-f="base_url" value="${esc(p.base_url)}" placeholder="https://…/v1"></label>
+    <label class="row"><span>API Key</span><input data-f="api_key" type="password" autocomplete="off" value="${esc(p.api_key || '')}"
+      placeholder="${p.has_key ? '已填写（' + esc(p.key_hint) + '），留空不改' : (preset && preset.no_key ? '本机模型不用填' : '粘贴 Key')}"></label>
+    <label class="row"><span>模型</span><span class="inline">
+      <input data-f="model" value="${esc(p.model)}" list="ml${i}" placeholder="模型名">
+      <datalist id="ml${i}">${(p.models || []).map(m => `<option value="${esc(m)}">`).join('')}</datalist>
+      <button class="fetch">获取列表</button></span></label>
+    <details ${p.extra ? 'open' : ''}><summary>高级：附加参数</summary>
+      <p class="note">原样加进每次请求的 JSON，常用来关掉深度思考（出字更快）。选预设时已经按各家的写法填好。</p>
+      <textarea data-f="extra" placeholder='{"enable_thinking": false}'>${esc(p.extra || '')}</textarea>
+    </details>
+    <div class="inline" style="margin-top:10px"><button class="test-btn">测试连接</button><span class="tstate note" style="margin:0"></span></div>
+    <div class="test"></div>`;
+  el.querySelectorAll('[data-f]').forEach(inp => inp.oninput = () => {
+    const f = inp.dataset.f;
+    if (f === 'name' && S.active === p.name) S.active = inp.value.trim();
+    p[f] = f === 'name' ? inp.value.trim() : inp.value;
+    if (f === 'name') el.querySelector('.title').textContent = p.name || '新供应商';
+    markDirty();
+  });
+  const use = el.querySelector('.use');
+  if (use) use.onclick = () => { S.active = p.name; markDirty(); renderProfiles(); };
+  el.querySelector('.del').onclick = () => {
+    if (!confirm(`删除「${p.name || '新供应商'}」？`)) return;
+    S.profiles.splice(i, 1);
+    if (S.active === p.name) S.active = S.profiles[0] ? S.profiles[0].name : '';
+    markDirty(); renderProfiles();
+  };
+  el.querySelector('.fetch').onclick = async ev => {
+    const b = ev.target; b.disabled = true; b.textContent = '获取中…';
+    try {
+      const r = await call('/api/models', p);
+      p.models = r.models;
+      el.querySelector('datalist').innerHTML = r.models.map(m => `<option value="${esc(m)}">`).join('');
+      b.textContent = `${r.models.length} 个模型`;
+      el.querySelector('[data-f=model]').focus();
+    } catch (e) { b.textContent = '获取列表'; alert('获取模型列表失败：' + e.message); }
+    b.disabled = false;
+  };
+  el.querySelector('.test-btn').onclick = async ev => {
+    const b = ev.target, out = el.querySelector('.test'), st = el.querySelector('.tstate');
+    b.disabled = true; st.textContent = '正在请求…'; out.className = 'test';
+    try {
+      const r = await call('/api/test', {...p, native: S.native, target: S.target});
+      out.className = 'test ok';
+      out.innerHTML = `✓ 能用：首字 ${r.first_ms} ms，共 ${r.total_ms} ms<br>
+        样例「${esc(r.sample)}」→ ${esc(r.translation)}` +
+        (r.issues || []).map(x => `<div class="issue">· ${esc(x.Original)} → ${esc(x.Suggestion)}　${esc(x.Reason)}</div>`).join('');
+    } catch (e) { out.className = 'test bad'; out.textContent = '✗ ' + e.message; }
+    st.textContent = ''; b.disabled = false;
+  };
+  return el;
+}
+
+function showPresets(on) {
+  const box = $('#presets'); box.hidden = !on;
+  if (!on || box.childElementCount) return;
+  for (const pr of S.presets) {
+    const b = document.createElement('button'); b.textContent = pr.label;
+    b.onclick = () => {
+      let name = pr.name, n = 2;
+      while (name && S.profiles.some(x => x.name === name)) name = pr.name + ' ' + n++;
+      S.profiles.push({name, base_url: pr.base_url, model: pr.model, extra: pr.extra || '', preset: pr.id, has_key: false});
+      if (!S.active || !S.profiles.some(x => x.name === S.active)) S.active = name;
+      markDirty(); showPresets(false); renderProfiles();
+      const cards = document.querySelectorAll('.profile'); const last = cards[cards.length - 1];
+      last.scrollIntoView({behavior: 'smooth', block: 'center'});
+      (last.querySelector(pr.no_key ? '[data-f=model]' : (name ? '[data-f=api_key]' : '[data-f=name]'))).focus();
+    };
+    box.append(b);
+  }
+}
+$('#addBtn').onclick = () => showPresets($('#presets').hidden);
+
+// ── 语言、气泡、App ─────────────────────────────
+function renderLangs() {
+  const opts = S.langs.map(l => `<option value="${l.code}">${esc(l.label)}</option>`).join('');
+  $('#native').innerHTML = opts; $('#native').value = S.native;
+  $('#target').innerHTML = S.langs.filter(l => l.code !== S.native).map(l => `<option value="${l.code}">${esc(l.label)}</option>`).join('');
+  $('#target').value = S.target;
+  $('#targets').innerHTML = S.langs.filter(l => l.code !== S.native).map(l =>
+    `<label><input type="checkbox" value="${l.code}" ${S.targets.includes(l.code) || l.code === S.target ? 'checked' : ''}
+      ${l.code === S.target ? 'disabled' : ''}> ${esc(l.label)}</label>`).join('');
+  $('#targets').querySelectorAll('input').forEach(c => c.onchange = () => {
+    S.targets = [...$('#targets').querySelectorAll('input:checked')].map(x => x.value); markDirty();
+  });
+}
+$('#native').onchange = e => {
+  S.native = e.target.value;
+  if (S.target === S.native) S.target = S.langs.find(l => l.code !== S.native).code;
+  S.targets = S.targets.filter(t => t !== S.native);
+  markDirty(); renderLangs();
+};
+$('#target').onchange = e => { S.target = e.target.value; if (!S.targets.includes(S.target)) S.targets.push(S.target); markDirty(); renderLangs(); };
+
+function renderApps() {
+  const box = $('#apps'); box.innerHTML = '';
+  if (!S.enabled_apps.length) { box.innerHTML = '<span class="note">还没有启用任何 App。</span>'; return; }
+  S.enabled_apps.forEach((a, i) => {
+    const c = document.createElement('span'); c.className = 'chip';
+    c.innerHTML = `${esc(a)}<button title="去掉">×</button>`;
+    c.querySelector('button').onclick = () => { S.enabled_apps.splice(i, 1); markDirty(); renderApps(); };
+    box.append(c);
+  });
+}
+
+$('#opacity').oninput = e => { S.opacity = e.target.value / 100; $('#opacityVal').textContent = e.target.value + '%'; markDirty(); };
+$('#selection').onchange = e => { S.selection = e.target.value; markDirty(); };
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => {
+  try { await call('/api/open', {what: b.dataset.open}); } catch (e) { setStatus(e.message, 'err'); }
+});
+$('#autoUpdate').onchange = e => { S.no_update_check = !e.target.checked; markDirty(); };
+
+function render() {
+  S.profiles ||= []; S.enabled_apps ||= []; S.targets ||= [];
+  $('#ver').textContent = '版本 ' + S.version;
+  $('#cfgPath').textContent = S.config_path;
+  $('#openLog').hidden = !S.log_path;
+  $('#selRow').style.display = S.platform === 'windows' ? 'none' : 'grid'; // Windows 版还没有划词后自动弹按钮
+  renderProfiles(); renderLangs(); renderKeys(); renderKd(); renderApps();
+  $('#opacity').value = Math.round(S.opacity * 100); $('#opacityVal').textContent = Math.round(S.opacity * 100) + '%';
+  document.querySelectorAll('input[name=sel]').forEach(r => r.checked = r.value === S.selection);
+  $('#autoUpdate').checked = !S.no_update_check;
+}
+
+$('#save').onclick = async () => {
+  const b = $('#save'); b.disabled = true; setStatus('保存中…');
+  try {
+    const r = await call('/api/save', {
+      profiles: S.profiles.map(p => ({orig: p.orig || '', name: p.name, base_url: p.base_url, model: p.model,
+                                      api_key: p.api_key || '', extra: p.extra || ''})),
+      active: S.active, native: S.native, target: S.target, targets: S.targets, hotkeys: S.hotkeys,
+      selection: S.selection, opacity: S.opacity, enabled_apps: S.enabled_apps, no_update_check: S.no_update_check,
+    });
+    S = r.state; dirty = false; render();
+    setStatus('已保存，马上生效', 'ok');
+  } catch (e) { setStatus(e.message, 'err'); b.disabled = false; }
+};
+
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+(async () => {
+  try { S = await call('/api/state'); render(); setStatus(S.profiles.length ? '' : '先添加一个模型供应商'); }
+  catch (e) { setStatus(e.message, 'err'); }
+})();
+</script>
+</body>
+</html>

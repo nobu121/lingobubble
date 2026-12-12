@@ -1,0 +1,10 @@
+.DS_Store
+
+# 编译产物（含 bin/release、bin/windows、bin/releases-repo）
+bin/
+*.syso
+# build.sh 用 logo_darwin.m 画出来的，缺了会自动生成
+build/darwin/AppIcon.icns
+
+# 运行 / 诊断日志：里面有在输入框里打过的字
+*.log

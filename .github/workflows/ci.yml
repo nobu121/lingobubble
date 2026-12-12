@@ -1,0 +1,52 @@
+# 每个 PR 和推到 main 的提交：格式、vet、测试、两个平台都编一次。
+# 这里不碰任何签名证书和公证凭据：发版在维护者的 Mac 上用 scripts/ship.sh 做。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          out=$(gofmt -l .)
+          if [ -n "$out" ]; then echo "没有 gofmt 的文件："; echo "$out"; exit 1; fi
+      - name: vet（macOS / Windows）
+        run: |
+          go vet ./...
+          GOOS=windows GOARCH=amd64 go vet .
+      - name: 测试
+        run: go test ./...
+      - name: 编译 Mac 版（开发版 + 正式版）
+        run: |
+          go build -tags dev -o /dev/null .
+          go build -o /dev/null .
+      - name: 交叉编译 Windows 版
+        run: |
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags "-H windowsgui" -o /dev/null .
+          GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go build -ldflags "-H windowsgui" -o /dev/null .
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: 测试
+        run: go test ./...

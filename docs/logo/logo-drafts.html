@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语泡 LingoBubble · Logo 设计稿</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --ink2: #6e6e73; --line: rgba(0,0,0,.08);
+    --page: #f5f5f7; --card: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f5f5f7; --ink2: #98989d; --line: rgba(255,255,255,.1); --page: #111113; --card: #1c1c1e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; }
+  header { max-width: 1180px; margin: 0 auto; padding: 40px 24px 8px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--ink2); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 20px;
+         grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .card h2 { font-size: 17px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
+  .card h2 .tag { font-size: 12px; font-weight: 500; color: var(--ink2); }
+  .card .idea { color: var(--ink2); margin: 4px 0 16px; min-height: 42px; }
+  .row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .label { font-size: 11px; color: var(--ink2); width: 100%; margin-bottom: -8px; }
+
+  /* App 图标：macOS 风格的圆角方 */
+  .tile { width: 132px; height: 132px; border-radius: 30px; display: grid; place-items: center;
+          box-shadow: 0 6px 16px rgba(0,0,0,.18), inset 0 0 0 .5px rgba(0,0,0,.08); }
+  .tile.light { --bg: #ffffff; background: linear-gradient(#ffffff, #eceefa); }
+  .tile.dark  { --bg: #232326; background: linear-gradient(#2c2c2f, #1a1a1c); box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(255,255,255,.12); }
+  .tile svg { width: 86px; height: 86px; }
+
+  .small { --bg: var(--card); display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+           border: 1px dashed var(--line); border-radius: 12px; }
+  .small svg.s32 { width: 32px; height: 32px; }
+  .small svg.s16 { width: 16px; height: 16px; }
+
+  /* 气泡：和语泡里的主胶囊一样 */
+  .pill { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 15px 0 10px;
+          border-radius: 15px; font-size: 13px; position: relative; }
+  .pill.light { --bg: #fff; background: #fff; color: #1d1d1f; box-shadow: 0 1px 5px rgba(0,0,0,.16), inset 0 0 0 .5px rgba(0,0,0,.1); }
+  .pill.dark  { --bg: #2c2c2e; background: #2c2c2e; color: #f5f5f7; box-shadow: 0 1px 6px rgba(0,0,0,.5), inset 0 0 0 .5px rgba(255,255,255,.14); }
+  .pill svg { width: 16px; height: 16px; flex: none; }
+  .pill .hint { font-size: 11px; color: #8e8e93; margin-left: 6px; }
+  .pillwrap { padding: 12px; border-radius: 12px; }
+  .pillwrap.light { background: #e9e9ee; }
+  .pillwrap.dark  { background: #0e0e10; }
+
+  /* 菜单栏：单色模板图 */
+  .menubar { height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end;
+             gap: 14px; padding: 0 12px; font-size: 12px; }
+  .menubar.light { --bg: #e8e8ea; background: #e8e8ea; color: #000; }
+  .menubar.dark  { --bg: #2a2a2d; background: #2a2a2d; color: #fff; }
+  .menubar svg { width: 16px; height: 16px; }
+  .menubar .fake { width: 14px; height: 10px; border-radius: 3px; background: currentColor; opacity: .35; }
+  .menubar .time { opacity: .85; }
+
+  .pick { margin-top: 6px; font-size: 12px; color: var(--ink2); }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--ink2); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>语泡 LingoBubble · Logo 设计稿</h1>
+  <p>每个方向都看：App 图标（浅 / 深底）、32 / 16pt 小尺寸、放进气泡里的样子、菜单栏单色版。最后一个是现在的版本，做参照。</p>
+</header>
+<main id="cards">
+  <section class="card">
+    <h2>A · 双气泡 <span class="tag">互译</span></h2>
+    <p class="idea">一前一后两个对话气泡，代表两种语言之间来回转换。形状最简单，16pt 下也认得出来。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gA_1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#4B49D6"/></linearGradient></defs>
+      <rect x="20" y="6" width="40" height="32" rx="16" fill="#34C1D6"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="#34C1D6"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="url(#gA_1)"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg></div>
+      <div class="tile dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gA_2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#4B49D6"/></linearGradient></defs>
+      <rect x="20" y="6" width="40" height="32" rx="16" fill="#34C1D6"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="#34C1D6"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="url(#gA_2)"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gA_3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#4B49D6"/></linearGradient></defs>
+      <rect x="20" y="6" width="40" height="32" rx="16" fill="#34C1D6"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="#34C1D6"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="url(#gA_3)"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gA_4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#4B49D6"/></linearGradient></defs>
+      <rect x="20" y="6" width="40" height="32" rx="16" fill="#34C1D6"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="#34C1D6"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="url(#gA_4)"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gA_5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#4B49D6"/></linearGradient></defs>
+      <rect x="20" y="6" width="40" height="32" rx="16" fill="#34C1D6"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="#34C1D6"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="url(#gA_5)"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gA_6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#4B49D6"/></linearGradient></defs>
+      <rect x="20" y="6" width="40" height="32" rx="16" fill="#34C1D6"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="#34C1D6"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="url(#gA_6)"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">菜单栏（单色）</div>
+      <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="6" width="40" height="32" rx="16" fill="currentColor" opacity=".45"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="currentColor" opacity=".45"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="currentColor"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg><span class="fake"></span><span class="time">16:30</span></div>
+      <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="6" width="40" height="32" rx="16" fill="currentColor" opacity=".45"/>
+      <path d="M50 34 L58 46 L42 38 Z" fill="currentColor" opacity=".45"/>
+      <g fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">
+        <rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g>
+      <g fill="currentColor"><rect x="4" y="22" width="40" height="32" rx="16"/><path d="M13 50 L6 61 L22 53 Z"/></g></svg><span class="fake"></span><span class="time">16:30</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>B · 光标气泡 <span class="tag">边写边学</span></h2>
+    <p class="idea">对话气泡里一根文字光标：语泡就长在你打字的地方。暖色，和系统里常见的蓝紫色图标区分得开。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gB_9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="4" y="7" width="56" height="42" rx="21" fill="url(#gB_9)"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="url(#gB_9)"/>
+      <g fill="#fff"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg></div>
+      <div class="tile dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gB_10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="4" y="7" width="56" height="42" rx="21" fill="url(#gB_10)"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="url(#gB_10)"/>
+      <g fill="#fff"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gB_11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="4" y="7" width="56" height="42" rx="21" fill="url(#gB_11)"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="url(#gB_11)"/>
+      <g fill="#fff"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gB_12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="4" y="7" width="56" height="42" rx="21" fill="url(#gB_12)"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="url(#gB_12)"/>
+      <g fill="#fff"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gB_13" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="4" y="7" width="56" height="42" rx="21" fill="url(#gB_13)"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="url(#gB_13)"/>
+      <g fill="#fff"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gB_14" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="4" y="7" width="56" height="42" rx="21" fill="url(#gB_14)"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="url(#gB_14)"/>
+      <g fill="#fff"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">菜单栏（单色）</div>
+      <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="7" width="56" height="42" rx="21" fill="currentColor"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="currentColor"/>
+      <g fill="var(--bg)"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg><span class="fake"></span><span class="time">16:30</span></div>
+      <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="7" width="56" height="42" rx="21" fill="currentColor"/>
+      <path d="M15 44 L8 59 L28 47 Z" fill="currentColor"/>
+      <g fill="var(--bg)"><rect x="30" y="16" width="4.5" height="24" rx="2.25"/>
+        <rect x="24.5" y="14.5" width="15.5" height="4.5" rx="2.25"/><rect x="24.5" y="37" width="15.5" height="4.5" rx="2.25"/></g></svg><span class="fake"></span><span class="time">16:30</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>C · 一串泡泡 <span class="tag">语泡的「泡」</span></h2>
+    <p class="idea">三个由大到小往上冒的泡泡，最轻快、最有记忆点；不直接画对话框，抽象一点。薄荷绿到青。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gC_17" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <circle cx="24" cy="40" r="19" fill="url(#gC_17)"/>
+      <circle cx="47" cy="20" r="9.5" fill="url(#gC_17)"/>
+      <circle cx="57" cy="6.5" r="5" fill="url(#gC_17)"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-35 16.5 32)"/></svg></div>
+      <div class="tile dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gC_18" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <circle cx="24" cy="40" r="19" fill="url(#gC_18)"/>
+      <circle cx="47" cy="20" r="9.5" fill="url(#gC_18)"/>
+      <circle cx="57" cy="6.5" r="5" fill="url(#gC_18)"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-35 16.5 32)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gC_19" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <circle cx="24" cy="40" r="19" fill="url(#gC_19)"/>
+      <circle cx="47" cy="20" r="9.5" fill="url(#gC_19)"/>
+      <circle cx="57" cy="6.5" r="5" fill="url(#gC_19)"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-35 16.5 32)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gC_20" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <circle cx="24" cy="40" r="19" fill="url(#gC_20)"/>
+      <circle cx="47" cy="20" r="9.5" fill="url(#gC_20)"/>
+      <circle cx="57" cy="6.5" r="5" fill="url(#gC_20)"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-35 16.5 32)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gC_21" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <circle cx="24" cy="40" r="19" fill="url(#gC_21)"/>
+      <circle cx="47" cy="20" r="9.5" fill="url(#gC_21)"/>
+      <circle cx="57" cy="6.5" r="5" fill="url(#gC_21)"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-35 16.5 32)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gC_22" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <circle cx="24" cy="40" r="19" fill="url(#gC_22)"/>
+      <circle cx="47" cy="20" r="9.5" fill="url(#gC_22)"/>
+      <circle cx="57" cy="6.5" r="5" fill="url(#gC_22)"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-35 16.5 32)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">菜单栏（单色）</div>
+      <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="40" r="19" fill="currentColor"/>
+      <circle cx="47" cy="20" r="9.5" fill="currentColor"/>
+      <circle cx="57" cy="6.5" r="5" fill="currentColor"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="var(--bg)" transform="rotate(-35 16.5 32)"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+      <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="40" r="19" fill="currentColor"/>
+      <circle cx="47" cy="20" r="9.5" fill="currentColor"/>
+      <circle cx="57" cy="6.5" r="5" fill="currentColor"/>
+      <ellipse cx="16.5" cy="32" rx="5.5" ry="3.6" fill="var(--bg)" transform="rotate(-35 16.5 32)"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D · 迷你胶囊 <span class="tag">就是产品本身</span></h2>
+    <p class="idea">把语泡的胶囊气泡缩小当 logo：左边一个彩色圆点，右边两行字。一眼看出它是浮在输入框上的那个小东西。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gD_25" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gD_25)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="#fff" opacity=".55"/></svg></div>
+      <div class="tile dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gD_26" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gD_26)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="#fff" opacity=".55"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gD_27" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gD_27)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="#fff" opacity=".55"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gD_28" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gD_28)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="#fff" opacity=".55"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gD_29" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gD_29)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="#fff" opacity=".55"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gD_30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gD_30)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="#fff" opacity=".55"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">菜单栏（单色）</div>
+      <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="currentColor"/>
+      <circle cx="19" cy="32" r="7.5" fill="var(--bg)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="var(--bg)"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="var(--bg)" opacity=".55"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+      <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="currentColor"/>
+      <circle cx="19" cy="32" r="7.5" fill="var(--bg)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="var(--bg)"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="var(--bg)" opacity=".55"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>E · 互译箭头 <span class="tag">翻译 + 纠错</span></h2>
+    <p class="idea">对话气泡里一对来回的箭头，直接说明「在两种语言之间转换」。紫到粉，比较活泼。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gE_33" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFA"/><stop offset="1" stop-color="#F0559A"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="18" fill="url(#gE_33)"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="url(#gE_33)"/>
+      <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg></div>
+      <div class="tile dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gE_34" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFA"/><stop offset="1" stop-color="#F0559A"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="18" fill="url(#gE_34)"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="url(#gE_34)"/>
+      <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gE_35" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFA"/><stop offset="1" stop-color="#F0559A"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="18" fill="url(#gE_35)"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="url(#gE_35)"/>
+      <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gE_36" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFA"/><stop offset="1" stop-color="#F0559A"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="18" fill="url(#gE_36)"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="url(#gE_36)"/>
+      <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gE_37" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFA"/><stop offset="1" stop-color="#F0559A"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="18" fill="url(#gE_37)"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="url(#gE_37)"/>
+      <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gE_38" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFA"/><stop offset="1" stop-color="#F0559A"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="18" fill="url(#gE_38)"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="url(#gE_38)"/>
+      <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">菜单栏（单色）</div>
+      <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="56" height="44" rx="18" fill="currentColor"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="currentColor"/>
+      <g fill="none" stroke="var(--bg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg><span class="fake"></span><span class="time">16:30</span></div>
+      <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="56" height="44" rx="18" fill="currentColor"/>
+      <path d="M46 46 L55 59 L37 49 Z" fill="currentColor"/>
+      <g fill="none" stroke="var(--bg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 22 H44 M38 16 L44 22 L38 28"/><path d="M47 35 H20 M26 29 L20 35 L26 41"/></g></svg><span class="fake"></span><span class="time">16:30</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>F · 现在的版本 <span class="tag">参照</span></h2>
+    <p class="idea">对话气泡里两个白色小泡泡。小尺寸下泡泡容易看成「眼睛」，整体偏普通——这也是要重新设计的原因。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gF_41" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="22" fill="url(#gF_41)"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="url(#gF_41)"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="#fff"/><circle cx="28.4" cy="34" r="4.6" fill="#fff"/></svg></div>
+      <div class="tile dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gF_42" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="22" fill="url(#gF_42)"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="url(#gF_42)"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="#fff"/><circle cx="28.4" cy="34" r="4.6" fill="#fff"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gF_43" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="22" fill="url(#gF_43)"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="url(#gF_43)"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="#fff"/><circle cx="28.4" cy="34" r="4.6" fill="#fff"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gF_44" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="22" fill="url(#gF_44)"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="url(#gF_44)"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="#fff"/><circle cx="28.4" cy="34" r="4.6" fill="#fff"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gF_45" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="22" fill="url(#gF_45)"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="url(#gF_45)"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="#fff"/><circle cx="28.4" cy="34" r="4.6" fill="#fff"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gF_46" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="4" y="6" width="56" height="44" rx="22" fill="url(#gF_46)"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="url(#gF_46)"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="#fff"/><circle cx="28.4" cy="34" r="4.6" fill="#fff"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">菜单栏（单色）</div>
+      <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="56" height="44" rx="22" fill="currentColor"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="currentColor"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="var(--bg)"/><circle cx="28.4" cy="34" r="4.6" fill="var(--bg)"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+      <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="56" height="44" rx="22" fill="currentColor"/>
+      <path d="M14.4 43 C14.8 50 12 56 8.8 59.6 C17.6 58 25 54 30.4 48.4 Z" fill="currentColor"/>
+      <circle cx="42.4" cy="22.8" r="7" fill="var(--bg)"/><circle cx="28.4" cy="34" r="4.6" fill="var(--bg)"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+    </div>
+  </section>
+</main>
+<footer>挑一个（或说哪几个方向想融合、颜色想换），我就把它画进 App：气泡前的 logo、菜单栏图标、App 图标。</footer>
+
+<!-- 静态页面：不依赖 JavaScript，Quick Look 和任何浏览器都能直接看 -->
+</body>
+</html>

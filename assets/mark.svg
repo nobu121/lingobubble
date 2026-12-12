@@ -1,0 +1,5 @@
+<!-- 气泡里 16pt 的简化标记：带光环的绿点（同时是状态灯：空闲灰 / 请求中橙 / 有结果绿）。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64">
+  <circle cx="8" cy="8" r="6.2" fill="none" stroke="#34C759" stroke-opacity=".35" stroke-width="1.6"/>
+  <circle cx="8" cy="8" r="3.6" fill="#34C759"/>
+</svg>

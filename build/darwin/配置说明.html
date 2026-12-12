@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语泡 · 配置说明</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea;
+    --code-bg: #f5f5f7; --accent: #2fb45a; --warn-bg: #fff7e6; --warn-line: #f5c46b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --fg: #f2f2f7; --muted: #a1a1a6; --line: #38383a;
+      --code-bg: #2c2c2e; --accent: #3ccf6a; --warn-bg: #3a2f1a; --warn-line: #8a6a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .logo {
+    width: 44px; height: 28px; border-radius: 14px; background: #fff;
+    border: 1.5px solid var(--line); display: grid; place-items: center; flex: none;
+  }
+  .logo::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  h2 { font-size: 20px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 28px 0 8px; }
+  p, li { margin: 8px 0; }
+  ol, ul { padding-left: 22px; }
+  code {
+    font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 5px;
+  }
+  pre {
+    position: relative; background: var(--code-bg); border-radius: 10px;
+    padding: 14px 16px; overflow-x: auto; margin: 12px 0;
+  }
+  pre code { background: none; padding: 0; font-size: 13px; }
+  .copy {
+    position: absolute; top: 8px; right: 8px; font: 12px -apple-system, sans-serif;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 2px 8px; cursor: pointer;
+  }
+  .copy:hover { color: var(--fg); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  td:first-child { white-space: nowrap; }
+  .note {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    border-radius: 10px; padding: 10px 14px; margin: 16px 0;
+  }
+  .steps li { margin: 10px 0; }
+  .menu { font-weight: 600; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-bottom: 8px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true"></div><h1>语泡 · 配置说明</h1></header>
+<p class="lead">语泡本身不带模型，需要你接入一个大模型服务（我们叫它"供应商"）。任何兼容 OpenAI 接口的服务都能用，填好地址、模型名和 API Key 就行。</p>
+
+<nav>
+  <a href="#settings">设置页</a><a href="#quick">手动配置</a><a href="#examples">供应商示例</a><a href="#fields">字段说明</a>
+  <a href="#key">API Key 放哪</a><a href="#switch">多个供应商</a><a href="#choose">怎么选模型</a>
+  <a href="#test">测试配置</a><a href="#faq">常见问题</a><a href="#other">其他设置</a>
+</nav>
+
+<h2 id="settings">最简单：用设置页</h2>
+<p>点菜单栏（Windows 是任务栏右下角托盘）里的语泡图标 → <span class="menu">设置…</span>，会用浏览器打开设置页：</p>
+<ol class="steps">
+  <li>点「添加供应商」，选一家（阿里云百炼、DeepSeek、智谱、Kimi、火山方舟、腾讯混元等，接口地址和模型都填好了）。</li>
+  <li>点「去申请 Key」到那家的控制台创建 API Key，粘贴进来。</li>
+  <li>点「测试连接」，看到「✓ 能用」后点「保存」，马上生效。</li>
+</ol>
+<p>语言、快捷键、气泡透明度、启用的 App 也都在设置页里改。下面是直接编辑配置文件的方法，给想手动配置的人看。</p>
+
+<h2 id="quick">手动编辑配置文件</h2>
+<ol class="steps">
+  <li>点菜单栏的语泡图标 → <span class="menu">配置 → 打开配置文件</span>。会用文本编辑打开 <code>config.json</code>，位置在<br><code>~/Library/Application Support/LingoBubble/config.json</code><br>Windows 版：点任务栏右下角托盘里的语泡图标，同样是 <span class="menu">配置 → 打开配置文件</span>（用记事本打开），位置在 <code>%APPDATA%\LingoBubble\config.json</code></li>
+  <li>找到 <code>"profiles": {}</code>，把它换成你的供应商（下面有现成的例子，改掉 API Key 就能用），并把 <code>"active"</code> 设成这个供应商的名字：
+<pre><code>"active": "阿里云",
+"profiles": {
+  "阿里云": {
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "model": "qwen-flash",
+    "api_key": "sk-这里换成你的 Key",
+    "extra": { "enable_thinking": false }
+  }
+}</code></pre></li>
+  <li>保存文件，回到菜单栏图标 → <span class="menu">配置 → 重新载入配置</span>。菜单里"模型"一栏显示出供应商和模型名，就配置好了。</li>
+</ol>
+<p>然后在想用的 App 里点一下输入框，按 <code>⌃⌥E</code> 在这个 App 里启用语泡，开始打字即可。</p>
+<p>Windows 上 <code>⌃</code> 是 Ctrl、<code>⌥</code> 是 Alt：比如 <code>⌃⌥E</code> 就是 <code>Ctrl+Alt+E</code>，采用是 <code>Tab</code>，撤销是 <code>Ctrl+Z</code>。</p>
+<div class="note">配置文件是 JSON 格式：字符串要用英文双引号，项与项之间用英文逗号，最后一项后面不能有逗号。格式写错时，菜单顶部会提示"配置有误"，点它会重新打开配置文件。</div>
+
+<h2 id="examples">供应商示例</h2>
+<p>名字（如 <code>"阿里云"</code>）随你起，它会显示在菜单的"模型"里。地址和模型名以供应商的官方文档、控制台为准。</p>
+
+<h3>阿里云百炼（通义千问）</h3>
+<pre><code>"阿里云": {
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen-flash",
+  "api_key": "sk-…",
+  "extra": { "enable_thinking": false }
+}</code></pre>
+<p>Key 在百炼控制台的"API-KEY"页面创建。<code>enable_thinking: false</code> 关掉深度思考，否则要等好几秒才出字。</p>
+
+<h3>DeepSeek</h3>
+<pre><code>"DeepSeek": {
+  "base_url": "https://api.deepseek.com/v1",
+  "model": "deepseek-chat",
+  "api_key": "sk-…"
+}</code></pre>
+<p>用非推理的对话模型；推理模型（reasoner）会先想很久，不适合边打边改。</p>
+
+<h3>其他兼容 OpenAI 接口的服务</h3>
+<pre><code>"我的服务": {
+  "base_url": "https://example.com/v1",
+  "model": "模型名",
+  "api_key": "…"
+}</code></pre>
+<p><code>base_url</code> 填到 <code>/v1</code>（或文档里写的兼容地址）为止，不要带 <code>/chat/completions</code>。</p>
+
+<h3>本机模型（Ollama 等）</h3>
+<pre><code>"本机": {
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen2.5:7b",
+  "timeout_ms": 15000
+}</code></pre>
+<p>本机地址不需要 API Key。完全离线、不花钱，但速度取决于你的电脑，7B 左右的模型在 Apple 芯片上比较合适。</p>
+
+<h2 id="fields">字段说明</h2>
+<table>
+  <tr><th>字段</th><th>说明</th></tr>
+  <tr><td><code>base_url</code></td><td>必填。接口地址，到 <code>/v1</code> 为止。</td></tr>
+  <tr><td><code>model</code></td><td>必填。默认用的模型名。</td></tr>
+  <tr><td><code>api_key</code></td><td>API Key。留空则去钥匙串里找，见下一节（Windows 版没有钥匙串，Key 直接填在这里）。</td></tr>
+  <tr><td><code>models</code></td><td>可选。菜单里可选的模型列表，如 <code>["qwen-flash", "qwen-plus"]</code>。不写时语泡会向供应商查询可用模型。</td></tr>
+  <tr><td><code>timeout_ms</code></td><td>可选。单次请求的超时（毫秒），默认 8000。网络慢或用本机模型时调大。</td></tr>
+  <tr><td><code>extra</code></td><td>可选。原样加进请求里的参数，常用来关掉"思考"：阿里云 <code>{"enable_thinking": false}</code>，部分服务是 <code>{"reasoning_effort": "none"}</code>。</td></tr>
+  <tr><td><code>price</code></td><td>可选。单价（每百万 token），填了菜单里的用量会显示花费：<code>{"input": 0.15, "output": 1.5, "currency": "¥"}</code></td></tr>
+</table>
+
+<h2 id="key">API Key 放哪</h2>
+<p><strong>直接写进配置文件（推荐）</strong>：填在 <code>"api_key"</code> 里最省事。配置文件只有你自己能读（权限 600，语泡发现权限过宽会自动收紧），日志里也不会记录 Key。</p>
+<p><strong>放进钥匙串</strong>：不想明文存放的话，把 <code>"api_key"</code> 留空，在终端运行下面的命令，<code>-a</code> 后面写供应商的名字，回车后粘贴 Key：</p>
+<pre><code>security add-generic-password -s cn.iyunci.lingobubble -a 阿里云 -w</code></pre>
+<p>第一次读取时系统会问是否允许语泡访问，点"始终允许"。</p>
+
+<h2 id="switch">多个供应商、切换模型</h2>
+<ul>
+  <li><code>profiles</code> 里可以写多个供应商，用逗号隔开。菜单栏图标 → <span class="menu">模型 ▸ 供应商 ▸ 具体模型</span> 随时切换，选择会自动保存。</li>
+  <li><code>"fallback": "DeepSeek"</code>：当前供应商出错（超时、额度用完）时，自动改用这个备用供应商重试。</li>
+</ul>
+<pre><code>"active": "阿里云",
+"fallback": "DeepSeek",
+"profiles": {
+  "阿里云": { … },
+  "DeepSeek": { … }
+}</code></pre>
+
+<h2 id="choose">怎么选模型</h2>
+<ul>
+  <li><strong>要快</strong>：语泡在你停下打字后才请求，首字最好在 1 秒以内。选各家的"flash / turbo / mini"一类小模型，并关掉思考。</li>
+  <li><strong>不用大模型</strong>：每次只发一两句话，小模型的翻译和纠错就够用，也便宜。一次请求大约 150–300 个 token。</li>
+  <li><strong>避开推理模型</strong>：会先思考很久才出字，甚至把输出额度用在思考上，返回空结果。</li>
+</ul>
+
+<h2 id="test">测试配置</h2>
+<p>在终端运行下面的命令，会用几句样例测试当前供应商，打印延迟、译文和纠错，能直接看到错误原因：</p>
+<pre><code>/Applications/LingoBubble.app/Contents/MacOS/lingobubble --check</code></pre>
+<p>测某个指定的供应商，在后面加上它的名字：<code>… --check DeepSeek</code></p>
+<p>Windows：在命令提示符或 PowerShell 里运行 <code>LingoBubble.exe --check</code>（在 exe 所在的文件夹里）。</p>
+
+<h2 id="faq">常见问题</h2>
+<table>
+  <tr><th>现象</th><th>怎么办</th></tr>
+  <tr><td>菜单提示"还没有配置模型"</td><td><code>profiles</code> 还是空的，按"三步上手"添加一个。</td></tr>
+  <tr><td>菜单提示"没有 API Key"</td><td>当前供应商的 <code>api_key</code> 为空，钥匙串里也没找到。</td></tr>
+  <tr><td>菜单提示"配置有误"</td><td>JSON 格式写错了，或者 <code>active</code> 写的名字不在 <code>profiles</code> 里。</td></tr>
+  <tr><td>气泡显示 401 / 403</td><td>Key 不对、过期，或没有开通这个模型。</td></tr>
+  <tr><td>气泡显示 404</td><td><code>base_url</code> 或 <code>model</code> 写错了。</td></tr>
+  <tr><td>经常超时</td><td>调大 <code>timeout_ms</code>，或换一个更快的模型 / 供应商；检查是否关掉了思考。</td></tr>
+  <tr><td>打字时气泡不出来</td><td>先在这个 App 里按 <code>⌃⌥E</code> 启用。菜单栏图标的圆点：绿色 = 已启用；橙色 = 读不到输入框，用 <code>⌃⌥W</code> 打开语泡输入框；空心 = 没启用。</td></tr>
+</table>
+
+<h2 id="other">其他设置</h2>
+<p>这些也在 <code>config.json</code> 里，改完同样要"重新载入配置"。大多数在菜单里就能改。</p>
+<table>
+  <tr><th>字段</th><th>说明</th></tr>
+  <tr><td><code>native</code></td><td>母语，纠错原因用它写。可选 <code>zh en ja ko fr de es</code>。</td></tr>
+  <tr><td><code>target</code> / <code>targets</code></td><td>当前目标语 / <code>⌃⌥L</code> 轮换的目标语列表。</td></tr>
+  <tr><td><code>enabled_apps</code></td><td>启用语泡的 App。用 <code>⌃⌥E</code> 增删更方便。<strong>只有启用的 App 里写的句子才会发给模型。</strong></td></tr>
+  <tr><td><code>selection</code></td><td>划词翻译：<code>off</code> 关闭（默认）/ <code>button</code> 选中后出翻译按钮 / <code>auto</code> 外语直接翻译。</td></tr>
+  <tr><td><code>opacity</code></td><td>气泡不透明度，0.3–1。</td></tr>
+  <tr><td><code>hotkeys</code></td><td>快捷键，写法如 <code>"ctrl+alt+e"</code>、<code>"cmd+shift+space"</code>，空字符串表示不用。</td></tr>
+  <tr><td><code>no_update_check</code></td><td>写 <code>true</code> 关闭自动检查更新（菜单里仍可手动检查）。</td></tr>
+</table>
+</main>
+<script>
+  for (const pre of document.querySelectorAll("pre")) {
+    const b = document.createElement("button");
+    b.className = "copy"; b.textContent = "复制";
+    b.onclick = () => navigator.clipboard.writeText(pre.innerText.replace(/复制$/, "").trim())
+      .then(() => { b.textContent = "已复制"; setTimeout(() => (b.textContent = "复制"), 1200); });
+    pre.appendChild(b);
+  }
+</script>
+</body>
+</html>

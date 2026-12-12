@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语泡 LingoBubble · Logo D 配色</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --ink2: #6e6e73; --line: rgba(0,0,0,.08);
+    --page: #f5f5f7; --card: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f5f5f7; --ink2: #98989d; --line: rgba(255,255,255,.1); --page: #111113; --card: #1c1c1e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; }
+  header { max-width: 1180px; margin: 0 auto; padding: 40px 24px 8px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--ink2); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 20px;
+         grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .card h2 { font-size: 17px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
+  .card h2 .tag { font-size: 12px; font-weight: 500; color: var(--ink2); }
+  .card .idea { color: var(--ink2); margin: 4px 0 16px; min-height: 42px; }
+  .row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .label { font-size: 11px; color: var(--ink2); width: 100%; margin-bottom: -8px; }
+
+  /* App 图标：macOS 风格的圆角方 */
+  .tile { width: 132px; height: 132px; border-radius: 30px; display: grid; place-items: center;
+          box-shadow: 0 6px 16px rgba(0,0,0,.18), inset 0 0 0 .5px rgba(0,0,0,.08); }
+  .tile.light { --bg: #ffffff; background: linear-gradient(#ffffff, #eceefa); }
+  .tile.dark  { --bg: #232326; background: linear-gradient(#2c2c2f, #1a1a1c); box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(255,255,255,.12); }
+  .tile svg { width: 86px; height: 86px; }
+
+  .small { --bg: var(--card); display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+           border: 1px dashed var(--line); border-radius: 12px; }
+  .small svg.s32 { width: 32px; height: 32px; }
+  .small svg.s16 { width: 16px; height: 16px; }
+
+  /* 气泡：和语泡里的主胶囊一样 */
+  .pill { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 15px 0 10px;
+          border-radius: 15px; font-size: 13px; position: relative; }
+  .pill.light { --bg: #fff; background: #fff; color: #1d1d1f; box-shadow: 0 1px 5px rgba(0,0,0,.16), inset 0 0 0 .5px rgba(0,0,0,.1); }
+  .pill.dark  { --bg: #2c2c2e; background: #2c2c2e; color: #f5f5f7; box-shadow: 0 1px 6px rgba(0,0,0,.5), inset 0 0 0 .5px rgba(255,255,255,.14); }
+  .pill svg { width: 16px; height: 16px; flex: none; }
+  .pill .hint { font-size: 11px; color: #8e8e93; margin-left: 6px; }
+  .pillwrap { padding: 12px; border-radius: 12px; }
+  .pillwrap.light { background: #e9e9ee; }
+  .pillwrap.dark  { background: #0e0e10; }
+
+  /* 菜单栏：单色模板图 */
+  .menubar { height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end;
+             gap: 14px; padding: 0 12px; font-size: 12px; }
+  .menubar.light { --bg: #e8e8ea; background: #e8e8ea; color: #000; }
+  .menubar.dark  { --bg: #2a2a2d; background: #2a2a2d; color: #fff; }
+  .menubar svg { width: 16px; height: 16px; }
+  .menubar .fake { width: 14px; height: 10px; border-radius: 3px; background: currentColor; opacity: .35; }
+  .menubar .time { opacity: .85; }
+
+  .pick { margin-top: 6px; font-size: 12px; color: var(--ink2); }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--ink2); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo D「迷你胶囊」· 配色</h1>
+  <p>形状不变，只换配色和 App 图标底色。D0 是上一版（参照）。菜单栏的单色版和配色无关，和上一页一样：</p>
+  <div class="row" style="margin-top:12px;max-width:520px">
+    <div class="menubar light" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="currentColor"/>
+      <circle cx="19" cy="32" r="7.5" fill="var(--bg)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="var(--bg)"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="var(--bg)"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+    <div class="menubar dark" style="flex:1"><span class="fake"></span><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="currentColor"/>
+      <circle cx="19" cy="32" r="7.5" fill="var(--bg)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="var(--bg)"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="var(--bg)"/></svg><span class="fake"></span><span class="time">16:30</span></div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>D0 · 原版（参照）</h2>
+    <p class="idea">黑胶囊 + 彩色圆点。浅色底上很干净，深色底上胶囊和底色混在一起。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(#ffffff,#eceefa)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_1)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(#2c2c2f,#1a1a1c)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_2)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_3)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_4)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_5)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_6)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_7)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp_8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#1C1C1E" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#gp_8)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D1 · 品牌渐变胶囊</h2>
+    <p class="idea">胶囊本身用靛蓝 → 青渐变，圆点和字都是白色。最像一个「品牌色块」，深浅底都醒目。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(#ffffff,#eceefa)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_9)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(#2c2c2f,#1a1a1c)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_10)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_11)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_12)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_13" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_13)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_14" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_14)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_15" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_15)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1_16" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g1_16)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.6)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D2 · 白胶囊 · 彩色底</h2>
+    <p class="idea">白胶囊放在靛蓝 → 青的图标底上，就是语泡浮在输入框上方的样子；圆点用品牌渐变。App 图标最「亮」。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(135deg,#6E6BF2,#30B0C7)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_17" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_17)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(135deg,#4B49C9,#23879B)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_18" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_18)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_19" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_19)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_20" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_20)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_21" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_21)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_22" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_22)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_23" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_23)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2_24" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E6BF2"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.10)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g2_24)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D3 · 珊瑚暖色</h2>
+    <p class="idea">胶囊用珊瑚红 → 橙，白点白字。温暖、活泼，和系统里大量蓝紫色图标区分得最开。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(#ffffff,#fdf0ea)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_25" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_25)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(#2c2c2f,#1a1a1c)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_26" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_26)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_27" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_27)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_28" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_28)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_29" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_29)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_30)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_31" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_31)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3_32" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFA24C"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g3_32)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D4 · 薄荷清新</h2>
+    <p class="idea">胶囊用薄荷绿 → 青，白点白字。清爽，有「学习 / 正确」的感觉，和气泡里「有结果」的绿色呼应。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(#ffffff,#e8f8f2)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_33" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_33)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(#2c2c2f,#1a1a1c)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_34" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_34)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_35" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_35)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_36" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_36)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_37" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_37)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_38" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_38)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_39" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_39)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4_40" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C98F"/><stop offset="1" stop-color="#1E9FD0"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g4_40)"/>
+      <circle cx="19" cy="32" r="7.5" fill="#fff"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.65)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D5 · 午夜蓝 + 青点</h2>
+    <p class="idea">深蓝胶囊配一颗发光的青色圆点，稳重、偏工具感。深色底上胶囊加一圈细亮边。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(#ffffff,#eceefa)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_41" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24306B"/><stop offset="1" stop-color="#1A2350"/></linearGradient></defs><defs><linearGradient id="g5b_41" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_41)"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_41)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(#2c2c2f,#1a1a1c)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_42" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A80"/><stop offset="1" stop-color="#1F2A5E"/></linearGradient></defs><defs><linearGradient id="g5b_42" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_42)" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_42)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_43" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24306B"/><stop offset="1" stop-color="#1A2350"/></linearGradient></defs><defs><linearGradient id="g5b_43" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_43)"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_43)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_44" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24306B"/><stop offset="1" stop-color="#1A2350"/></linearGradient></defs><defs><linearGradient id="g5b_44" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_44)"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_44)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_45" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A80"/><stop offset="1" stop-color="#1F2A5E"/></linearGradient></defs><defs><linearGradient id="g5b_45" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_45)" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_45)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_46" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A80"/><stop offset="1" stop-color="#1F2A5E"/></linearGradient></defs><defs><linearGradient id="g5b_46" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_46)" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_46)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_47" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24306B"/><stop offset="1" stop-color="#1A2350"/></linearGradient></defs><defs><linearGradient id="g5b_47" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_47)"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_47)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a_48" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A80"/><stop offset="1" stop-color="#1F2A5E"/></linearGradient></defs><defs><linearGradient id="g5b_48" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD3C9"/><stop offset="1" stop-color="#30B0C7"/></linearGradient></defs>
+      <rect x="3" y="16" width="58" height="32" rx="16" fill="url(#g5a_48)" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="url(#g5b_48)"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#fff"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(255,255,255,.55)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>D6 · 白胶囊 · 绿点</h2>
+    <p class="idea">白胶囊 + 「已就绪」的绿点，几乎就是语泡气泡本身的截图；图标底用很淡的绿。最朴素、最贴产品。</p>
+    <div class="row">
+      <div class="label">App 图标</div>
+      <div class="tile light" style="background:linear-gradient(#f3fbf5,#d9f2e2)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+      <div class="tile dark" style="background:linear-gradient(#2c2c2f,#1a1a1c)"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">小尺寸（32 / 16pt）</div>
+      <div class="small"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+      <div class="small" style="background:#1c1c1e;border-color:#1c1c1e"><svg class="s32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg><svg class="s16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+    </div>
+    <div class="row">
+      <div class="label">气泡里（16pt）</div>
+      <div class="pillwrap light"><span class="pill light"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg class="" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+  </section>
+</main>
+<footer>挑一个（或说想怎么调），我就把它画进 App：气泡前的 logo、菜单栏图标、App 图标。</footer>
+</body>
+</html>

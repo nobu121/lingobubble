@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语泡 · D6 气泡里的简化版</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --ink2: #6e6e73; --line: rgba(0,0,0,.08);
+    --page: #f5f5f7; --card: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f5f5f7; --ink2: #98989d; --line: rgba(255,255,255,.1); --page: #111113; --card: #1c1c1e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; }
+  header { max-width: 1180px; margin: 0 auto; padding: 40px 24px 8px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--ink2); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 20px;
+         grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .card h2 { font-size: 17px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
+  .card h2 .tag { font-size: 12px; font-weight: 500; color: var(--ink2); }
+  .card .idea { color: var(--ink2); margin: 4px 0 16px; min-height: 42px; }
+  .row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .label { font-size: 11px; color: var(--ink2); width: 100%; margin-bottom: -8px; }
+
+  /* App 图标：macOS 风格的圆角方 */
+  .tile { width: 132px; height: 132px; border-radius: 30px; display: grid; place-items: center;
+          box-shadow: 0 6px 16px rgba(0,0,0,.18), inset 0 0 0 .5px rgba(0,0,0,.08); }
+  .tile.light { --bg: #ffffff; background: linear-gradient(#ffffff, #eceefa); }
+  .tile.dark  { --bg: #232326; background: linear-gradient(#2c2c2f, #1a1a1c); box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(255,255,255,.12); }
+  .tile svg { width: 86px; height: 86px; }
+
+  .small { --bg: var(--card); display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+           border: 1px dashed var(--line); border-radius: 12px; }
+  .small svg.s32 { width: 32px; height: 32px; }
+  .small svg.s16 { width: 16px; height: 16px; }
+
+  /* 气泡：和语泡里的主胶囊一样 */
+  .pill { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 15px 0 10px;
+          border-radius: 15px; font-size: 13px; position: relative; }
+  .pill.light { --bg: #fff; background: #fff; color: #1d1d1f; box-shadow: 0 1px 5px rgba(0,0,0,.16), inset 0 0 0 .5px rgba(0,0,0,.1); }
+  .pill.dark  { --bg: #2c2c2e; background: #2c2c2e; color: #f5f5f7; box-shadow: 0 1px 6px rgba(0,0,0,.5), inset 0 0 0 .5px rgba(255,255,255,.14); }
+  .pill svg { width: 16px; height: 16px; flex: none; }
+  .pill .hint { font-size: 11px; color: #8e8e93; margin-left: 6px; }
+  .pillwrap { padding: 12px; border-radius: 12px; }
+  .pillwrap.light { background: #e9e9ee; }
+  .pillwrap.dark  { background: #0e0e10; }
+
+  /* 菜单栏：单色模板图 */
+  .menubar { height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end;
+             gap: 14px; padding: 0 12px; font-size: 12px; }
+  .menubar.light { --bg: #e8e8ea; background: #e8e8ea; color: #000; }
+  .menubar.dark  { --bg: #2a2a2d; background: #2a2a2d; color: #fff; }
+  .menubar svg { width: 16px; height: 16px; }
+  .menubar .fake { width: 14px; height: 10px; border-radius: 3px; background: currentColor; opacity: .35; }
+  .menubar .time { opacity: .85; }
+
+  .pick { margin-top: 6px; font-size: 12px; color: var(--ink2); }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--ink2); font-size: 13px; }
+  .zoom { display:flex; gap:12px; align-items:center; padding:10px 14px; border-radius:12px; }
+  .zoom.light { background:#fff; border:1px dashed rgba(0,0,0,.1); }
+  .zoom.dark { background:#2c2c2e; }
+  .zoom svg { image-rendering: pixelated; }
+  .zoom .px { font-size:11px; color:#8e8e93; }
+</style>
+</head>
+<body>
+<header>
+  <h1>D6「白胶囊 · 绿点」· 气泡里的简化版</h1>
+  <p>App 图标和菜单栏用完整版（左）；气泡里只有 16pt，两行字会糊，所以挑一个简化版。</p>
+  <div class="row" style="margin-top:14px">
+    <div class="tile light" style="background:linear-gradient(#f3fbf5,#d9f2e2)"><svg width="86" height="86" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+    <div class="tile dark"><svg width="86" height="86" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="16" width="58" height="32" rx="16" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      <circle cx="19" cy="32" r="7.5" fill="#34C759"/>
+      <rect x="31" y="25.5" width="22" height="4.5" rx="2.25" fill="#1d1d1f"/>
+      <rect x="31" y="34" width="14" height="4.5" rx="2.25" fill="rgba(29,29,31,.4)"/></svg></div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>S1 · 完整版放大</h2>
+    <p class="idea">胶囊撑满 16pt 宽，去掉第二行字。最忠于 D6，但气泡里套一个小胶囊，有点「胶囊里的胶囊」。</p>
+    <div class="row">
+      <div class="label">实际大小（16pt），在气泡里</div>
+      <div class="pillwrap light"><span class="pill light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#fff" stroke="rgba(0,0,0,.22)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#1d1d1f"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#1d1d1f" opacity=".45"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#3A3A3C" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#fff"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#fff" opacity=".45"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">放大看细节（1× / 2× / 4×）</div>
+      <div class="zoom light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#fff" stroke="rgba(0,0,0,.22)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#1d1d1f"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#1d1d1f" opacity=".45"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#fff" stroke="rgba(0,0,0,.22)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#1d1d1f"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#1d1d1f" opacity=".45"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#fff" stroke="rgba(0,0,0,.22)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#1d1d1f"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#1d1d1f" opacity=".45"/></svg></div>
+      <div class="zoom dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#3A3A3C" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#fff"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#fff" opacity=".45"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#3A3A3C" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#fff"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#fff" opacity=".45"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="3.75" width="14.5" height="8.5" rx="4.25" fill="#3A3A3C" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+      <circle cx="4.9" cy="8" r="2.1" fill="#34C759"/>
+      <rect x="8.1" y="6.15" width="5.2" height="1.5" rx=".75" fill="#fff"/>
+      <rect x="8.1" y="8.6" width="3.2" height="1.5" rx=".75" fill="#fff" opacity=".45"/></svg></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>S2 · 胶囊描边 + 绿点</h2>
+    <p class="idea">只留胶囊轮廓和绿点，轻一些。缺点：乍看有点像开关（toggle）。</p>
+    <div class="row">
+      <div class="label">实际大小（16pt），在气泡里</div>
+      <div class="pillwrap light"><span class="pill light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(29,29,31,.72)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">放大看细节（1× / 2× / 4×）</div>
+      <div class="zoom light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(29,29,31,.72)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(29,29,31,.72)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(29,29,31,.72)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg></div>
+      <div class="zoom dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="14" height="8" rx="4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/>
+      <circle cx="5" cy="8" r="2.1" fill="#34C759"/></svg></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>S3 · 绿点 + 一道横线</h2>
+    <p class="idea">外框交给气泡本身，只留 D6 里面的两样东西：绿点 + 一行字。最干净，和 App 图标一眼对得上。</p>
+    <div class="row">
+      <div class="label">实际大小（16pt），在气泡里</div>
+      <div class="pillwrap light"><span class="pill light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#1d1d1f" opacity=".85"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#fff" opacity=".85"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">放大看细节（1× / 2× / 4×）</div>
+      <div class="zoom light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#1d1d1f" opacity=".85"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#1d1d1f" opacity=".85"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#1d1d1f" opacity=".85"/></svg></div>
+      <div class="zoom dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#fff" opacity=".85"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#fff" opacity=".85"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="4.5" cy="8" r="3.2" fill="#34C759"/>
+      <rect x="9.2" y="6.9" width="5.8" height="2.2" rx="1.1" fill="#fff" opacity=".85"/></svg></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>S4 · 带光环的绿点</h2>
+    <p class="idea">只留绿点，外面一圈淡绿光环。最简，但和普通的「在线」状态点比较像。</p>
+    <div class="row">
+      <div class="label">实际大小（16pt），在气泡里</div>
+      <div class="pillwrap light"><span class="pill light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">放大看细节（1× / 2× / 4×）</div>
+      <div class="zoom light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg></div>
+      <div class="zoom dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="rgba(52,199,89,.35)" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3.6" fill="#34C759"/></svg></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>S5 · 绿色泡泡</h2>
+    <p class="idea">带高光的立体绿点，像一颗泡泡，呼应「语泡」的「泡」。有一点点拟物。</p>
+    <div class="row">
+      <div class="label">实际大小（16pt），在气泡里</div>
+      <div class="pillwrap light"><span class="pill light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_33" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_33)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+      <div class="pillwrap dark"><span class="pill dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_34" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_34)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg>I have an apple.<span class="hint">⇥ 采用</span></span></div>
+    </div>
+    <div class="row">
+      <div class="label">放大看细节（1× / 2× / 4×）</div>
+      <div class="zoom light"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_35" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_35)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_36" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_36)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_37" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_37)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg></div>
+      <div class="zoom dark"><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_38" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_38)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg><svg width="32" height="32" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_39" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_39)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg><svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb_40" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BEA98"/><stop offset=".6" stop-color="#34C759"/><stop offset="1" stop-color="#1F9E47"/></radialGradient></defs>
+      <circle cx="8" cy="8" r="5.6" fill="url(#gb_40)"/>
+      <ellipse cx="6.2" cy="5.9" rx="1.9" ry="1.15" fill="#fff" opacity=".75" transform="rotate(-35 6.2 5.9)"/></svg></div>
+    </div>
+  </section>
+</main>
+<footer>挑一个简化版，我就把 D6（App 图标 + 菜单栏）和它（气泡里）一起画进 App。</footer>
+</body>
+</html>
