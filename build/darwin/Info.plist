@@ -2,39 +2,36 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundlePackageType</key>
-    <string>APPL</string>
-    <key>CFBundleName</key>
-    <string>LingoBubble</string>
-    <!-- 要和 .app 文件名一致，访达才会用本地化名字；中文名写在 zh-Hans.lproj -->
-    <key>CFBundleDisplayName</key>
-    <string>LingoBubble</string>
-    <!-- 中文系统显示「语泡」、其他语言显示 LingoBubble（见 *.lproj/InfoPlist.strings） -->
-    <key>LSHasLocalizedDisplayName</key>
-    <true/>
-    <key>CFBundleDevelopmentRegion</key>
-    <string>en</string>
-    <key>CFBundleLocalizations</key>
-    <array>
-        <string>en</string>
-        <string>zh-Hans</string>
-    </array>
-    <key>CFBundleExecutable</key>
-    <string>lingobubble</string>
-    <key>CFBundleIdentifier</key>
-    <string>cn.iyunci.lingobubble</string>
-    <key>CFBundleVersion</key>
-    <string>0.2.6</string>
-    <key>CFBundleShortVersionString</key>
-    <string>0.2.6</string>
-    <key>CFBundleIconFile</key>
-    <string>AppIcon</string>
-    <key>LSMinimumSystemVersion</key>
-    <string>13.0</string>
-    <!-- 只在菜单栏显示，不出现在 Dock 和 ⌘Tab 里 -->
-    <key>LSUIElement</key>
-    <true/>
-    <key>NSHighResolutionCapable</key>
-    <true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>LingoBubble</string>
+	<key>CFBundleExecutable</key>
+	<string>lingobubble</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>cn.iyunci.lingobubble</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>zh-Hans</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>LingoBubble</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.2.7</string>
+	<key>CFBundleVersion</key>
+	<string>0.2.7</string>
+	<key>LSHasLocalizedDisplayName</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
 </dict>
 </plist>
