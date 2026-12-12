@@ -5,6 +5,7 @@
 # 用法：
 #   NOTES="修复…" ./scripts/ship.sh 0.3.0        # 更新说明也可以用 NOTES_FILE=…
 #   SKIP_WINDOWS=1 ./scripts/ship.sh 0.3.0       # 只发 Mac 版
+#   YES=1 ./scripts/ship.sh 0.3.0                # SimplySign 已经登录，不再停下来确认
 #
 # 需要人参与的只有一步：Windows 签名前在 SimplySign Desktop 用手机令牌登录（脚本一开始就检查，之后可以走开）。
 # 其余前提见 docs/development.md「发布与公证」：Developer ID 证书、公证凭据、gh 已登录。
@@ -56,8 +57,10 @@ if [ "${SKIP_WINDOWS:-}" != "1" ]; then
   done
   PKCS11_LIB="${PKCS11_LIB:-/usr/local/lib/libSimplySignPKCS.dylib}"
   [ -f "$PKCS11_LIB" ] || die "找不到 PKCS#11 库 ${PKCS11_LIB}（用 PKCS11_LIB 指定）"
-  echo "Windows 包要签名：确认 SimplySign Desktop 已经用手机令牌登录，按回车继续（Ctrl+C 取消）"
-  read -r _
+  if [ "${YES:-}" != "1" ]; then
+    echo "Windows 包要签名：确认 SimplySign Desktop 已经用手机令牌登录，按回车继续（Ctrl+C 取消）"
+    read -r _
+  fi
 fi
 echo "✓ 发布 $CUR → $VERSION"
 
@@ -92,7 +95,8 @@ git add "$PLIST"
 git commit -q -m "$VERSION"
 git tag -a "$TAG" -m "语泡 $VERSION"
 COMMITTED=1
-git push -q origin main "$TAG"
+# 用 gh 的凭据推送（只在这条命令里生效），不依赖 git 全局配置的凭据
+git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push -q origin main "$TAG"
 echo "已推送 main 和 $TAG"
 
 # ── 5. 发布 ────────────────────────────────────────────

@@ -37,6 +37,11 @@ chmod +x "$WORK/sign.sh"
 sign() { "$WORK/sign.sh" "$1" >/dev/null && echo "  已签名 $(basename "$1")"; }
 
 # ── exe 资源：图标（各尺寸 PNG，取自 Mac 的 AppIcon.icns）、版本信息、清单；顺带出安装包用的 .ico ──
+# 图标取自 Mac 的 AppIcon.icns（git 忽略、按需生成）；新检出的仓库还没有，先用 logo_darwin.m 画一份
+if [ ! -f build/darwin/AppIcon.icns ]; then
+  clang -fobjc-arc -framework Cocoa -I. scripts/mkicon.m logo_darwin.m -o "$WORK/mkicon"
+  "$WORK/mkicon" build/darwin/AppIcon.icns
+fi
 for n in 16 32 48 256; do
   sips -s format png -z $n $n build/darwin/AppIcon.icns --out "$WORK/icon-$n.png" >/dev/null
 done
