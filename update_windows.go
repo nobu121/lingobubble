@@ -22,7 +22,11 @@ func onUpdateClicked() {
 			showToastFor("检查更新失败："+err.Error(), 3*time.Second)
 		case newerVersion(info.Version, appVersion):
 			showToastFor(fmt.Sprintf("有新版本 %s，已打开下载页", info.Version), 3*time.Second)
-			shellOpen(releasesPage)
+			page := info.Page
+			if !allowedUpdateURL(page) {
+				page = releasesPage
+			}
+			shellOpen(page)
 		default:
 			showToastFor("已经是最新版本 "+appVersion, 2*time.Second)
 		}

@@ -18,6 +18,8 @@
 #   DEVELOPER_ID    签名身份（证书名或哈希）；不填就在钥匙串里找第一个「Developer ID Application」
 #   NOTARY_PROFILE  公证凭据名，默认 lingo-notary
 #   SIGN_KEYCHAIN   证书所在的钥匙串（SSH 里签名时用专用钥匙串，见 README「发布与公证」）
+#   MIRROR_BASE     镜像的下载地址前缀：写进 latest.json 的 mirrors，App 先从镜像下，
+#                   完整地址是 \$MIRROR_BASE/v<版本>/<zip 文件名>（上传到镜像见 publish.sh 的 MIRROR_SCRIPT）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -108,18 +110,23 @@ ditto -c -k --keepParent "$APP" "$ZIP"
 RELEASES_REPO=https://github.com/nobu121/lingobubble # 和 update.go 的 releasesRepo 一致
 NOTES_TEXT="${NOTES:-}"
 [ -n "${NOTES_FILE:-}" ] && NOTES_TEXT=$(cat "$NOTES_FILE")
-VERSION="$VERSION" ZIP="$ZIP" MIN="$MIN_MACOS" REPO="$RELEASES_REPO" NOTES_TEXT="$NOTES_TEXT" /usr/bin/python3 - > "$OUT/latest.json" <<'PY'
+VERSION="$VERSION" ZIP="$ZIP" MIN="$MIN_MACOS" REPO="$RELEASES_REPO" NOTES_TEXT="$NOTES_TEXT" MIRROR_BASE="${MIRROR_BASE:-}" /usr/bin/python3 - > "$OUT/latest.json" <<'PY'
 import hashlib, json, os
 z = os.environ["ZIP"]; v = os.environ["VERSION"]; repo = os.environ["REPO"]
-print(json.dumps({
+base = os.environ.get("MIRROR_BASE", "").rstrip("/")
+info = {
     "version": v,
     "notes": os.environ.get("NOTES_TEXT", ""),
     "url": f"{repo}/releases/download/v{v}/{os.path.basename(z)}",
+    "mirrors": [f"{base}/v{v}/{os.path.basename(z)}"] if base else [],
     "sha256": hashlib.sha256(open(z, "rb").read()).hexdigest(),
     "size": os.path.getsize(z),
     "min_macos": os.environ["MIN"],
     "page": f"{repo}/releases",
-}, ensure_ascii=False, indent=2))
+}
+if not info["mirrors"]:
+    del info["mirrors"]
+print(json.dumps(info, ensure_ascii=False, indent=2))
 PY
 echo "更新包：$ZIP"
 

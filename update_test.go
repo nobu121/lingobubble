@@ -68,6 +68,18 @@ func TestFetchAndDownloadUpdate(t *testing.T) {
 	if _, err := os.Stat(dst); !os.IsNotExist(err) {
 		t.Fatal("校验失败要删掉下载的文件")
 	}
+	// 镜像：坏镜像跳过、退回 url；镜像对时不碰 url；不是 https 的镜像在读版本信息时就丢掉
+	info.SHA256 = hex.EncodeToString(sum[:])
+	info.Mirrors = []string{srv.URL + "/missing.zip", srv.URL + "/a.zip"}
+	info.URL = srv.URL + "/missing.zip"
+	if err := downloadUpdate(context.Background(), info, dst); err != nil {
+		t.Fatalf("第二个镜像是好的，应该成功：%v", err)
+	}
+	info.Mirrors = []string{srv.URL + "/missing.zip"}
+	info.URL = srv.URL + "/a.zip"
+	if err := downloadUpdate(context.Background(), info, dst); err != nil {
+		t.Fatalf("镜像坏了应该退回 url：%v", err)
+	}
 	if _, err := fetchUpdateInfo(context.Background(), "http://example.com/latest.json"); err == nil {
 		t.Fatal("非 https 应该拒绝")
 	}

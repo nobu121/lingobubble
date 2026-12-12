@@ -6,6 +6,7 @@
 #   NOTES="修复…" ./scripts/ship.sh 0.3.0        # 更新说明也可以用 NOTES_FILE=…
 #   SKIP_WINDOWS=1 ./scripts/ship.sh 0.3.0       # 只发 Mac 版
 #   YES=1 ./scripts/ship.sh 0.3.0                # SimplySign 已经登录，不再停下来确认
+#   有镜像时带上 MIRROR_BASE（release.sh 用）和 MIRROR_SCRIPT（publish.sh 用），见这两个脚本的说明
 #
 # 需要人参与的只有一步：Windows 签名前在 SimplySign Desktop 用手机令牌登录（脚本一开始就检查，之后可以走开）。
 # 其余前提见 docs/development.md「发布与公证」：Developer ID 证书、公证凭据、gh 已登录。

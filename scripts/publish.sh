@@ -2,8 +2,10 @@
 # 把 release.sh 打好的版本发布到 GitHub Releases（代码仓库自己的 Releases，不用单独仓库）：
 #   1. 建 Release v<版本>（先标成预发布），上传 dmg、zip、latest.json；
 #      有 scripts/release-windows.sh 打好的 Windows 安装包和 zip 也一起传
-#   2. 确认不登录也能下载 zip、SHA-256 对得上
-#   3. 最后才转成正式版并标为 latest——App 读的是「最新正式 Release」里的 latest.json，
+#   2. 核对 GitHub 记下的附件 SHA-256 和 latest.json 一致（不整包下载：有的网络连 GitHub 很慢）
+#   3. 有镜像就上传到镜像：运行 $MIRROR_SCRIPT <版本号>（仓库外的脚本，自己负责上传、校验、
+#      更新镜像那边的 latest.json；失败就停在这里）。镜像地址由 release.sh 的 MIRROR_BASE 写进 latest.json
+#   4. 最后才转成正式版并标为 latest——App 读的是「最新正式 Release」里的 latest.json，
 #      前面任何一步失败，用户都不会收到这个版本
 #
 # 用法：先打 tag 并推上去，再发布
@@ -55,14 +57,21 @@ else
   rm -f "$BODYF"
 fi
 
-# ── 2. 不登录能下载、内容一致 ───────────────────────────────
-URL=$(/usr/bin/python3 -c "import json; print(json.load(open('$JSON'))['url'])")
+# ── 2. GitHub 上的附件和本地一致 ─────────────────────────────
 WANT=$(/usr/bin/python3 -c "import json; print(json.load(open('$JSON'))['sha256'])")
-GOT=$(curl -sSfL "$URL" | shasum -a 256 | awk '{print $1}')
-[ "$GOT" = "$WANT" ] || { echo "匿名下载的更新包对不上（${URL}），Release 还是预发布，用户收不到"; exit 1; }
-echo "匿名下载校验通过：$URL"
+GOT=$(gh api "repos/$REPO/releases/tags/$TAG" --jq ".assets[] | select(.name == \"$(basename "$ZIP")\") | .digest")
+[ "$GOT" = "sha256:$WANT" ] || { echo "GitHub 上的更新包对不上（${GOT:-没有记录}），Release 还是预发布，用户收不到"; exit 1; }
+echo "GitHub 附件校验通过"
 
-# ── 3. 转正式版、标为 latest ─────────────────────────────────
+# ── 3. 镜像 ────────────────────────────────────────────
+if [ -n "${MIRROR_SCRIPT:-}" ]; then
+  echo "上传到镜像：$MIRROR_SCRIPT"
+  "$MIRROR_SCRIPT" "$VERSION" || { echo "镜像上传失败，Release 还是预发布，用户收不到"; exit 1; }
+elif grep -q '"mirrors"' "$JSON"; then
+  echo "latest.json 里有镜像地址，但没设 MIRROR_SCRIPT：先上传到镜像再发布"; exit 1
+fi
+
+# ── 4. 转正式版、标为 latest ─────────────────────────────────
 gh release edit "$TAG" --repo "$REPO" --prerelease=false --latest
 LATEST="https://github.com/$REPO/releases/latest/download/latest.json"
 curl -sSfL "$LATEST" | grep -q "\"version\": \"$VERSION\"" \
